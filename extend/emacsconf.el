@@ -6,6 +6,9 @@
 (setopt grep-command
       "grep --color=auto -rnH --null -e")
 
+(setopt compile-command
+	"make")
+
 (defun rye-grep (command-args)
   "Run Grep with user-specified COMMAND-ARGS.
 The output from the command goes to the \"*grep*\" buffer.

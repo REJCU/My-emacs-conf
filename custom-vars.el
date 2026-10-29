@@ -45,23 +45,37 @@
      "https://nullprogram.com/feed/"
      "https://planet.emacslife.com/atom.xml"
      "https://www.abc.net.au/news/feed/1948/rss.xml") t)
+ '(eww-search-prefix "http://degoog.rye/nojs/search?q=")
  '(global-display-line-numbers-mode t)
  '(menu-bar-mode nil)
+ '(org-agenda-files
+   '("/home/rye/UNI/Information-Sec/Pracs/week5prac.org"
+     "/home/rye/UNI/Information-Sec/assessment/Assessment 3 - Practical Portfolio (Learning Journal)/week4LearningJournal.org"
+     "/home/rye/UNI/Information-Sec/Pracs/week4prac.org"
+     "/home/rye/UNI/External-Assessment/Galaxy/GalaxyAssignment/20261008T125444--checklist__programming.org"
+     "/home/rye/Documents/notes/20261010T095858--info-sec-2026s3-midterm-test__uni.org"
+     "/home/rye/UNI/Des-Think-3/Prac/week4-living-the-scrum-sprint-pilot.org"
+     "/home/rye/org/emacsstuff.org" "/home/rye/org/todo.org"))
  '(package-selected-packages
-   '(anti-zenburn-theme avy cape catppuccin-theme cmake-mode company
-			consult corfu counsel dashboard denote direnv
-			docker doom-modeline doom-themes eat ef-themes
-			elfeed elpher embark-consult emms eradio evil
+   '(anti-zenburn-theme au-themes avy cape catppuccin-theme cmake-mode
+			company consult corfu counsel dashboard denote
+			direnv docker doom-modeline doom-themes
+			easysession eat ef-themes elfeed elpher
+			embark-consult emms eradio evil
 			exec-path-from-shell flycheck
 			gruber-darker-theme ivy kanagawa-themes magit
 			marginalia markdown-mode markdown-ts-mode
 			melpa-upstream-visit meow moe-theme
 			multiple-cursors nerd-icons-completion
 			nerd-icons-corfu nerd-icons-dired nix-mode
-			nix-ts-mode orderless pet projectile radio
-			ripgrep rust-mode solarized-theme
-			solo-jazz-theme swiper treesit-auto
-			vertico-posframe zenburn-theme))
+			nix-ts-mode olivetti orderless org pet
+			projectile radio ripgrep rust-mode
+			solarized-theme solo-jazz-theme swiper
+			treesit-auto vertico-posframe zenburn-theme))
+ '(package-vc-selected-packages
+   '((au-themes :url "https://github.com/szymonwilczek/au-themes")
+     (foxglove-themes :url
+		      "https://gitlab.com/vegasharmon/foxglove-themes")))
  '(safe-local-variable-values '((lexical . t)))
  '(tool-bar-mode nil)
  '(warning-suppress-types '((use-package))))
