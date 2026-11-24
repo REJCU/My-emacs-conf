@@ -293,7 +293,7 @@
          (python-mode    . eglot-ensure)
          (python-ts-mode . eglot-ensure)
          (mhtml-mode  . eglot-ensure)
-	 (nix-mode .eglot-ensure)
+	 (nix-mode . eglot-ensure)
 	 (nix-ts-mode . eglot-ensure)
 	 (js-mode . subword-mode)
          (js-mode . electric-pair-mode)
@@ -302,7 +302,7 @@
 	 (typescript-mode . eglot-ensure)
 	 (typescript-ts-mode . eglot-ensure)
 	 (tsx-ts-mode . eglot-ensure)
-	 (js-ts-mode .eglot-ensure)
+	 (js-ts-mode . eglot-ensure)
          (html-ts-mode . eglot-ensure)
          (LaTeX-mode  . eglot-ensure)
  	 (typst-ts-mode . eglot-ensure)
@@ -330,6 +330,8 @@
   (add-to-list 'tsx-ts-mode-hook #'eglot-ensure)
   (add-to-list 'eglot-server-programs
 	       '(qml-ts-mode  . ("qmlls6" "-E")))
+	       (add-to-list 'treesit-language-source-alist
+                '(typst "https://github.com/uben0/tree-sitter-typst"))
   (add-to-list 'eglot-server-programs
              '((html-ts-mode mhtml-mode) . ("vscode-html-language-server" "--stdio")))
   (add-to-list 'eglot-server-programs
@@ -381,6 +383,7 @@
   (rust-format-on-save t)        ;; Format with rustfmt automatically
   :hook
   (rust-mode . eglot-ensure))
+
 
 
 (use-package markdown-mode
@@ -508,3 +511,14 @@
       (tramp-remote-shell-args ("-i" "-c")))))
 
 
+(use-package terminal-colors
+  :vc (:url "https://github.com/jamescherti/terminal-colors.el"
+	    :rev :newest)
+  :config
+  (setq terminal-colors-default-theme "gnome-terminal-tango-light")
+  (with-eval-after-load 'vterm
+  (terminal-color-vterm-mode 1))
+  (with-eval-after-load 'eat
+    (terminal-colors-eat-mode 1))
+  (with-eval-after-load 'term
+    (terminal-colors-term-mode 1)))
