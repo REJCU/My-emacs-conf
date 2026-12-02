@@ -4,6 +4,9 @@
 (package-initialize)
 
 ;; el modules
+(setq custom-file (locate-user-emacs-file "custom-vars.el"))
+(load custom-file 'noerror 'nomessage)
+
 (setq custom-file "~/.emacs.d/external/container.el")
 (load custom-file ':noerror)
 
@@ -25,20 +28,34 @@
 (setq custom-file "~/.emacs.d/external/denote.el")
 (load custom-file ':noerror)
 
+(setq custom-file "~/.emacs.d/external/easysesh.el")
+(load custom-file ':noerror)
+
 ;; i already use vertico and i kinda like it 
 ; (setq custom-file "~/.emacs.d/external/ivyconf.el")
 ; (load custom-file)
 
 ;; debated on whether or not to activate it 
 (setq custom-file "~/.emacs.d/external/meowconf.el")
-(load custom-file)
+(load custom-file':noerror)
+
+(setq custom-file "~/.emacs.d/external/colorscheme.el")
+(load custom-file ':noerror)
 
 ;; my own changes to Emacs func's 
 (setq custom-file "~/.emacs.d/extend/emacsconf.el")
 (load custom-file ':noerror)
 
-(setq custom-file (locate-user-emacs-file "custom-vars.el"))
-(load custom-file 'noerror 'nomessage)
+(setq custom-file "~/.emacs.d/external/anki.el")
+(load custom-file ':noerror)
+
+(setq custom-file "~/.emacs.d/external/hyperbole.el")
+(load custom-file ':noerror)
+
+;; modeline
+;; (setq custom-file "~/.emacs.d/extend/modeline.el")
+;; (load custom-file ':noerror)
+
 
 ;; QOL - Gathered from newcomers preset
 (global-display-line-numbers-mode 1)
@@ -51,6 +68,18 @@
 (editorconfig-mode t ) ;relevant for group work and 
 (indent-tabs-mode nil)
 
+;; james cherti - making emacs more responsive 
+(setopt show-paren-delay 0.05)
+;(setopt treesit-font-lock-level 2) ; default 3 - can 
+;(setopt fast-but-imprecise-scrolling t)
+(setopt which-key-idle-delay 0.5)
+
+;; tab-bar-mode has C-<tab> for quick switching between tabs/projects
+(tab-bar-mode t)
+(setopt tab-bar-show 1)
+(setopt tab-bar-close-button-show nil)       ;; hide tab close / X button
+;(setopt tab-bar-new-tab-choice "*dashboard*");; buffer to show in new tabs
+;(setopt tab-bar-tab-hints t)                 ;; show tab numbers
 
 ;; auto closing brackets
 (electric-pair-mode t)
@@ -102,6 +131,7 @@
   (keymap-set global-map "C-q n" #'next-error)
   (keymap-set global-map "C-q e" #'eval-buffer)
   (keymap-set global-map "C-q f" #'ffap)
+  (keymap-set global-map "C-q g" #'grep)
   )
 
 ;; commenting region
@@ -247,7 +277,7 @@
 ;;   (modus-themes-load-theme 'ef-arbutus))
 
 ;; when applying theme, disable previous ones, as it affects the loaded one
-(load-theme 'doom-homage-white)
+;(load-theme 'doom-homage-white)
 ;(load-theme 'gruber-darker)
 
 ;; (use-package hima-theme
@@ -270,7 +300,7 @@
          (python-mode    . eglot-ensure)
          (python-ts-mode . eglot-ensure)
          (mhtml-mode  . eglot-ensure)
-	 (nix-mode .eglot-ensure)
+	 (nix-mode . eglot-ensure)
 	 (nix-ts-mode . eglot-ensure)
 	 (js-mode . subword-mode)
          (js-mode . electric-pair-mode)
@@ -279,7 +309,7 @@
 	 (typescript-mode . eglot-ensure)
 	 (typescript-ts-mode . eglot-ensure)
 	 (tsx-ts-mode . eglot-ensure)
-	 (js-ts-mode .eglot-ensure)
+	 (js-ts-mode . eglot-ensure)
          (html-ts-mode . eglot-ensure)
          (LaTeX-mode  . eglot-ensure)
  	 (typst-ts-mode . eglot-ensure)
@@ -307,6 +337,8 @@
   (add-to-list 'tsx-ts-mode-hook #'eglot-ensure)
   (add-to-list 'eglot-server-programs
 	       '(qml-ts-mode  . ("qmlls6" "-E")))
+	       (add-to-list 'treesit-language-source-alist
+                '(typst "https://github.com/uben0/tree-sitter-typst"))
   (add-to-list 'eglot-server-programs
              '((html-ts-mode mhtml-mode) . ("vscode-html-language-server" "--stdio")))
   (add-to-list 'eglot-server-programs
@@ -360,6 +392,7 @@
   (rust-mode . eglot-ensure))
 
 
+
 (use-package markdown-mode
   :ensure t
   :mode ("\\.md\\'" . markdown-mode) 
@@ -382,7 +415,7 @@
   :ensure t
   :bind
   ;; changed from defualt because of pc issues of C-; not working - maybe terminal
-  ("M-j" . avy-goto-char-timer)		
+  ("C-z" . avy-goto-char-timer)		
   ("M-g g" . avy-goto-line)
   ("M-g w" . avy-goto-word-1)
 
@@ -417,14 +450,6 @@
 ;; examples - C-x ooo , C-x uuu
 (repeat-mode 1)
 (setq repeat-exit-timeout 5)
-
-;; eww default browser
-(setq browse-url-browser-function 'eww-browse-url
-      shr-use-colors nil
-      shr-bullet "• "
-      shr-folding-mode t
-      eww-search-prefix "https://duckduckgo.com/html?q="
-      url-privacy-level '(email agent cookies lastloc))
 
 
 ;; elfeed
@@ -481,7 +506,10 @@
   :ensure t
   :config
   (direnv-mode)
-  )					
+  )
+
+(use-package envrc
+  :hook (after-init . envrc-global-mode))
 
 ; proxmox - /ssh:root@pve(can put ip)|pct:101:
 (with-eval-after-load 'tramp
@@ -492,4 +520,20 @@
       (tramp-remote-shell "/bin/sh")
       (tramp-remote-shell-args ("-i" "-c")))))
 
+
+(use-package terminal-colors
+  :vc (:url "https://github.com/jamescherti/terminal-colors.el"
+	    :rev :newest)
+  :config
+  (setq terminal-colors-default-theme "gnome-terminal-tango-light")
+  (with-eval-after-load 'vterm
+  (terminal-color-vterm-mode 1))
+  (with-eval-after-load 'eat
+    (terminal-colors-eat-mode 1))
+  (with-eval-after-load 'term
+    (terminal-colors-term-mode 1)))
+
+;; (use-package forge
+;; :ensure t
+;; :after magit)
 
