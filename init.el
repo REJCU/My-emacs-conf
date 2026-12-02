@@ -4,6 +4,9 @@
 (package-initialize)
 
 ;; el modules
+(setq custom-file (locate-user-emacs-file "custom-vars.el"))
+(load custom-file 'noerror 'nomessage)
+
 (setq custom-file "~/.emacs.d/external/container.el")
 (load custom-file ':noerror)
 
@@ -43,12 +46,16 @@
 (setq custom-file "~/.emacs.d/extend/emacsconf.el")
 (load custom-file ':noerror)
 
+(setq custom-file "~/.emacs.d/external/anki.el")
+(load custom-file ':noerror)
+
+(setq custom-file "~/.emacs.d/external/hyperbole.el")
+(load custom-file ':noerror)
+
 ;; modeline
 ;; (setq custom-file "~/.emacs.d/extend/modeline.el")
 ;; (load custom-file ':noerror)
 
-(setq custom-file (locate-user-emacs-file "custom-vars.el"))
-(load custom-file 'noerror 'nomessage)
 
 ;; QOL - Gathered from newcomers preset
 (global-display-line-numbers-mode 1)
@@ -499,7 +506,10 @@
   :ensure t
   :config
   (direnv-mode)
-  )					
+  )
+
+(use-package envrc
+  :hook (after-init . envrc-global-mode))
 
 ; proxmox - /ssh:root@pve(can put ip)|pct:101:
 (with-eval-after-load 'tramp
@@ -522,3 +532,8 @@
     (terminal-colors-eat-mode 1))
   (with-eval-after-load 'term
     (terminal-colors-term-mode 1)))
+
+;; (use-package forge
+;; :ensure t
+;; :after magit)
+
